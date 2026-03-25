@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Relationship between two users",
+      "type": "object",
+      "properties": {
+        "users": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["users", "status"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Private message between friends",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "receiverId", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": { "schema": "UserProfile", "description": "User profiles" },
+    "friendships": { "schema": "Friendship", "description": "Friend requests and connections" },
+    "messages": { "schema": "ChatMessage", "description": "Private chat history" }
+  }
+}
